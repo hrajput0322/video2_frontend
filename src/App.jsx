@@ -4,9 +4,9 @@ import './App.css'
 
 function App() {
   const [list, setList] = useState([]);
-
+  const baseURL = import.meta.env.VITE_BACKEND_BASE_URL;
   useEffect(() => {
-    axios.get('/api/list')
+    axios.get(`${baseURL}/api/list`)
     .then((res) => {
       setList(res.data);
     })
@@ -15,7 +15,7 @@ function App() {
       console.log(err);
       console.log('====================================');
     })
-  }, []);
+  });
 
   return (
     <>
